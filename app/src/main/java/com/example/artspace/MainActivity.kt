@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Button
@@ -41,11 +40,11 @@ class MainActivity : ComponentActivity() {
             }
         }
     }
+}
 
 @Composable
 fun Galerie(modifier: Modifier = Modifier) {
     var step by remember { mutableStateOf(1) }
-
     val imageResource = when (step) {
         1 -> R.drawable.joconde
         2 -> R.drawable.van_gogh_sunflowers
@@ -66,8 +65,51 @@ fun Galerie(modifier: Modifier = Modifier) {
         2 -> R.string.flower3
         else -> R.string.terrace3
     }
+    Column (
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ){
+        Image(
+            painter = painterResource(imageResource),
+            contentDescription = stringResource(contentDescriptionResource),
+            modifier = Modifier
+                .padding(30.dp)
+                .fillMaxWidth()
+        )
+        Text(
+            text = stringResource(titleResource),
+            style = MaterialTheme.typography.headlineSmall
+        )
+        Text(
+            stringResource(nameResource),
+            style = MaterialTheme.typography.bodyMedium
 
-
+        )
+        Row {
+            Button(
+                onClick = {
+                    step = if (step > 1) step - 1 else 3
+                }
+            ) {
+                Text(
+                    text = stringResource(R.string.previous)
+                )
+            }
+            Spacer(modifier = Modifier.width(16.dp))
+            Button(
+                onClick = {
+                    step = if (step < 3) step + 1 else 1
+                }
+            ) {
+                Text(
+                    text = stringResource(R.string.next)
+                )
+            }
+        }
+    }
 }
 
 @Preview(showBackground = true)
